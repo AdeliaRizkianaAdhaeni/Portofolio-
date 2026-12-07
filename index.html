@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adelia Rizkiana Adhaeni | Portofolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body x-data="app()" x-init="init()" @keydown.escape.window="open=null">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="glow" aria-hidden="true"></div>
+<div id="bar"></div>
+
+<!-- ===== Navigasi ===== -->
+<header class="hd">
+  <div class="wrap h-16 flex items-center justify-between">
+    <a href="#beranda" class="logo">Adelia<span>.</span></a>
+    <nav class="hidden md:flex gap-8" aria-label="Navigasi utama">
+      <template x-for="l in links" :key="l.id"><a class="nv" :class="{on:cur===l.id}" :href="'#'+l.id" x-text="T(l.l)"></a></template>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button class="ic" @click="toggleLang()" aria-label="Ganti bahasa"><span x-html="ico('globe')"></span><span x-text="en?'EN':'ID'"></span></button>
+      <button class="ic" @click="toggleTheme()" aria-label="Ganti tema"><span x-html="ico('moon')"></span></button>
+      <button class="ic md:hidden" @click="menu=!menu" :aria-expanded="menu" aria-label="Menu" x-text="menu?'✕':'☰'"></button>
+    </div>
+  </div>
+  <nav x-show="menu" x-cloak x-transition class="md:hidden wrap pb-4 flex flex-col gap-3" aria-label="Menu mobile">
+    <template x-for="l in links" :key="l.id"><a class="nv" :class="{on:cur===l.id}" :href="'#'+l.id" @click="menu=false" x-text="T(l.l)"></a></template>
+  </nav>
+</header>
+
+<main>
+<!-- ===== Beranda ===== -->
+<section id="beranda" class="hero min-h-screen pt-28 pb-16 flex items-center">
+  <div class="wrap w-full grid md:grid-cols-[1.15fr_.85fr] gap-12 items-center">
+    <div class="enter order-2 md:order-1">
+      <p class="lab" x-text="T('HALO, SAYA|HELLO, I AM')"></p>
+      <h1 class="mt-4">Adelia Rizkiana<br>Adhaeni</h1>
+      <p class="role"><span x-text="T('Seorang|A')"></span><br><b x-text="T('Mahasiswa Sistem Informasi|Information Systems Student')"></b></p>
+      <div class="mt-5 flex gap-1 -ml-2">
+        <template x-for="s in socials" :key="s.i"><a class="soc" :href="s.u" target="_blank" rel="noopener" :aria-label="s.i" x-html="ico(s.i)"></a></template>
+      </div>
+      <p class="mt-4 max-w-md caret" style="color:var(--mu);min-height:5.2em" x-text="typed"></p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="#proyek" class="b1"><span x-text="T('Lihat Proyek|View Projects')"></span> ↗</a>
+        <a href="#kontak" class="b2" x-text="T('Kontak Saya|Contact Me')"></a>
+      </div>
+    </div>
+    <div class="enter pw order-1 md:order-2" style="animation-delay:.15s">
+      <div class="pc overflow-hidden relative" id="tilt">
+        <img
+          src="images/foto-beranda.jpg.jpeg"
+          alt="Foto profil Adelia Rizkiana Adhaeni"
+          class="w-full h-full object-cover object-[50%_80%] scale-150 origin-[50%_82%] transition-transform duration-300"
+        >
+        <div class="pchip"><span class="live"></span><div class="flex-1 leading-tight"><b>Adelia R. A.</b><br><span style="opacity:.90" x-text="T('Terbuka untuk magang|Open for internships')"></span></div>
+          <a href="#kontak" class="text-xs font-semibold" x-text="T('Hubungi|Contact')"></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Tentang ===== -->
+<section id="tentang" class="sec">
+  <div class="wrap">
+    <div class="about spot" data-rv>
+      <div class="lan">
+        <div class="badge" :class="{hard}" @click="hard=true;setTimeout(()=>hard=false,1600)" title="Klik aku">
+          <img src="images/bagian-tali.jpg.jpeg" alt="Foto kartu nama Adelia"><p>Adelia R. A.</p>
+        </div>
+      </div>
+      <div class="p-7 sm:p-10">
+        <h2 class="text-3xl sm:text-4xl font-bold"><span x-text="T('Tentang|About')"></span> <span style="color:var(--ac2)" x-text="T('Saya|Me')"></span></h2>
+        <p class="quote mt-4" x-text="T('Teliti, terstruktur, dan tuntas sampai dokumen siap dipakai.|Careful, structured, and thorough until the document is ready.')"></p>
+        <p class="mt-5" style="color:var(--mu)" x-text="T('Saya sedang menempuh kuliah Sistem Informasi di Universitas Pamulang. Selama kuliah saya terbiasa menulis esai analisis, menyusun proposal dan rencana bisnis, serta mempelajari tata kelola dan audit TI memakai kerangka kerja seperti COBIT.|I am studying Information Systems at Universitas Pamulang. During my studies I have become used to writing analytical essays, preparing proposals and business plans, and learning IT governance and audit using frameworks such as COBIT.')"></p>
+        <p class="mt-4" style="color:var(--mu)" x-text="T('Saya teliti, terstruktur, dan senang mengerjakan tugas sampai dokumennya siap dipakai. Saat ini saya juga belajar membangun website dengan HTML, CSS, dan JavaScript.|I am careful and structured, and I enjoy finishing assignments until the document is ready to use. I am also learning to build websites with HTML, CSS, and JavaScript.')"></p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="pill">Serang, Banten</span>
+          <span class="pill" x-text="T('Mahasiswa Sistem Informasi|Information Systems student')"></span>
+          <span class="pill" x-text="T('Terbuka untuk magang|Open for internships')"></span>
+        </div>
+        <div class="mt-8 flex gap-8 sm:gap-12">
+          <template x-for="c in stats" :key="c.l">
+            <div><div class="num"><span x-text="c.v"></span><span x-text="c.p"></span></div><div class="lbl mt-2" x-text="T(c.l)"></div></div>
+          </template>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Kemampuan ===== -->
+<section id="kemampuan" class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <h2 class="title" data-rv x-text="T('Kemampuan & Tools|Skills & Tools')"></h2><span class="bar2" data-rv></span>
+    <div class="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+      <template x-for="(s,i) in skills" :key="s.n">
+        <button class="tile" data-rv :style="'--d:'+(i%6*60)+'ms'" x-init="$nextTick(()=>rvObs.observe($el))">
+          <span x-html="ico(s.i)"></span><b x-text="s.n"></b><small x-text="T(s.s)"></small>
+        </button>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Proyek ===== -->
+<section id="proyek" class="sec">
+  <div class="wrap">
+    <h2 class="title" data-rv><span x-text="T('Proyek|Selected')"></span> <em x-text="T('Terpilih|Projects')"></em></h2>
+    <p class="sub" data-rv x-text="T('Beberapa karya dan tugas yang menunjukkan kemampuan saya.|A few works and assignments that show what I can do.')"></p>
+    <div class="bento mt-12">
+      <template x-for="(p,i) in projects" :key="p.t">
+        <button class="pj pop" :style="'grid-column:'+p.gc+';grid-row:'+p.gr+';animation-delay:'+(i*90)+'ms'" @click="open=p">
+          <div class="cv" :style="'background:linear-gradient(135deg,'+p.g[0]+','+p.g[1]+')'" x-html="cover(p)"></div>
+          <div class="ov"><h3 x-text="p.t"></h3>
+            <div class="more"><p x-text="T(p.d)"></p><span class="tg" x-text="T(p.tg[0])"></span><span class="tg" x-text="T(p.tg[1])"></span><span class="see" x-text="T('Lihat ↗|View ↗')"></span></div>
+          </div>
+        </button>
+      </template>
+    </div>
+  </div>
+
+  <div x-show="open" x-cloak x-transition.opacity class="fixed inset-0 z-[80] grid place-items-center p-5" style="background:rgba(0,0,0,.7);backdrop-filter:blur(4px)" @click.self="open=null" role="dialog" aria-modal="true">
+    <div class="w-full max-w-lg overflow-hidden" style="background:var(--s1);border:1px solid var(--bd);border-radius:24px" x-show="open" x-transition:enter="m-in" x-transition:enter-start="m-f" x-transition:enter-end="m-t" x-transition:leave="m-lv" x-transition:leave-start="m-t" x-transition:leave-end="m-o">
+      <template x-if="open">
+        <div>
+          <div class="relative h-40 overflow-hidden"><div class="cv" style="filter:none" :style="'background:linear-gradient(135deg,'+open.g[0]+','+open.g[1]+')'" x-html="cover(open)"></div></div>
+          <div class="p-7">
+            <h3 class="text-2xl font-bold" x-text="open.t"></h3>
+            <p class="mt-3" style="color:var(--mu)" x-text="T(open.x)"></p>
+            <div class="mt-4"><template x-for="g in open.tg" :key="g"><span class="tg" style="color:var(--ac)" x-text="T(g)"></span></template></div>
+            <button class="b1 mt-6" @click="open=null" x-text="T('Tutup|Close')"></button>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Kontak ===== -->
+<section id="kontak" class="sec">
+  <div class="wrap">
+    <h2 class="title" data-rv><span x-text="T('Mari|Let’s')"></span> <em x-text="T('Terhubung|Connect')"></em></h2>
+    <p class="sub" data-rv x-text="T('Saya terbuka untuk magang, proyek, atau sekadar ngobrol. Kirim pesan Anda.|I am open to internships, projects, or just a chat. Send me a message.')"></p>
+    <div class="term" data-rv>
+      <div class="p-7 sm:p-8" style="background:var(--s2)">
+        <p class="mono flex items-center gap-2" style="color:var(--pk)"><span class="live" style="background:var(--pk)"></span><span x-text="T('STATUS SISTEM: ONLINE|SYSTEM STATUS: ONLINE')"></span></p>
+        <div class="mt-6 grid gap-3">
+          <button class="info" @click="copy('adelia@email.com')"><span x-html="ico('mail')"></span><span><span class="mono block" style="color:var(--mu)">EMAIL</span><b class="text-sm">adelia@email.com</b></span></button>
+          <button class="info" @click="copy('+62 8xx xxxx xxxx')"><span x-html="ico('chat')"></span><span><span class="mono block" style="color:var(--mu)">WHATSAPP</span><b class="text-sm">+62 8xx xxxx xxxx</b></span></button>
+          <div class="info" style="cursor:default"><span x-html="ico('pin')"></span><span><span class="mono block" style="color:var(--mu)" x-text="T('LOKASI|LOCATION')"></span><b class="text-sm">Serang, Banten</b></span></div>
+        </div>
+      </div>
+      <form class="p-7 sm:p-8 grid gap-3" @submit.prevent="send()" novalidate>
+        <p class="font-semibold flex items-center gap-2" style="color:var(--ac)"><span x-html="ico('send')"></span><span x-text="T('KIRIM PESAN|SEND A MESSAGE')"></span></p>
+        <div><input class="fi" :class="{bad:err.n}" :placeholder="T('Nama Anda|Your name')" x-model="f.n" aria-label="Nama" autocomplete="name"><p x-show="err.n" x-cloak class="text-xs mt-1" style="color:var(--err)" x-text="T('Isi nama dulu ya.|Please enter your name.')"></p></div>
+        <div><input class="fi" :class="{bad:err.e}" :placeholder="T('Email|Email')" x-model="f.e" aria-label="Email" autocomplete="email"><p x-show="err.e" x-cloak class="text-xs mt-1" style="color:var(--err)" x-text="T('Format email belum benar.|Email format looks wrong.')"></p></div>
+        <div><textarea class="fi ta" :class="{bad:err.m}" rows="4" :placeholder="T('Pesan|Message')" x-model="f.m" aria-label="Pesan"></textarea><p x-show="err.m" x-cloak class="text-xs mt-1" style="color:var(--err)" x-text="T('Tulis pesan minimal 10 karakter.|Write at least 10 characters.')"></p></div>
+        <button class="cta" type="submit" x-text="T('KIRIM PESAN ↗|SEND MESSAGE ↗')"></button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="py-10 text-center text-sm" style="color:var(--mu);border-top:1px solid var(--bd)">
+  <p>&copy; <span x-text="new Date().getFullYear()"></span> Adelia Rizkiana Adhaeni. <span x-text="T('Dibuat dengan HTML, CSS, JavaScript, Tailwind & Alpine.js.|Built with HTML, CSS, JavaScript, Tailwind & Alpine.js.')"></span></p>
+</footer>
+
+<button class="sd hidden md:grid" x-show="showDown" x-transition.opacity @click="scrollBy({top:innerHeight*.9})" aria-label="Gulir ke bawah"><span class="chev" x-html="ico('down')"></span></button>
+<button class="up" x-show="showUp" x-cloak x-transition.opacity @click="scrollTo({top:0})" aria-label="Kembali ke atas"><span class="chev" x-html="ico('up')"></span></button>
+<div class="toast" x-show="toast" x-cloak x-transition x-text="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
